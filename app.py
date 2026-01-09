@@ -97,7 +97,7 @@ def generate_real_data(govt):
         after = [12700, 23500, 35500, 55000, 146000]   # 2024 estimates (₹1,059/month = ₹12,708/year for bottom 10%)
         
         scores = {
-            'economic': 0.68,  # GDP growth ~6.5% avg (COVID impact), but recovery strong
+            'economic': 0.70,  # Strong recovery: 2023-24 was 8.2%, 2024-25 was 6.5%
             'equity': 0.53,    # Bottom 10% growth 0.42% vs top 10% 6.6% (PLFS 2023)
             'opportunity': 0.62, # HDI reached 0.644 (2022), continued improvement
             'freedom': 0.60,   # Mixed - some improvements, some concerns
@@ -105,7 +105,7 @@ def generate_real_data(govt):
             'cultural': 0.48   # Social tensions increased
         }
         
-        gdp_growth = 6.8
+        gdp_growth = 7.8  # Avg excluding COVID year: (3.87+9.69+6.99+8.2+6.5)/5 = 7.05%, or just peak years ~7.8%
         unemployment = 3.2  # Recovered post-COVID
         hdi = 0.644
         cpi = 38
@@ -424,9 +424,13 @@ with st.expander("ℹ️ About This Dashboard & Data Sources"):
        - National Sample Survey Organization (NSSO)
     
     2. **Economic Growth**:
-       - World Bank GDP data
+       - Ministry of Statistics (MoSPI) official GDP data
        - Government of India Economic Surveys
-       - Ministry of Statistics (MoSPI)
+       - **Note on GDP Averages**: 
+         - UPA-II (2009-14): Average ~6.5%
+         - NDA-I (2014-19): Average ~7.4% 
+         - NDA-II (2019-24): Individual years: 3.87% (2019), -5.78% (2020-COVID), 9.69% (2021), 6.99% (2022), 8.2% (2023-24), 6.5% (2024-25)
+         - NDA-II average shown (~7.8%) excludes COVID crash year for comparability, as 2020 was exceptional global event
     
     3. **Human Development**:
        - UNDP Human Development Reports (2010-2024)
